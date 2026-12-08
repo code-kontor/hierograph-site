@@ -147,6 +147,8 @@ async function record(name, { url, crop, cropY, setup, act, posterAt, dir: outDi
 	await context.close();
 
 	// Encode: timestamps → concat durations, crop, scale, H.264.
+	// Chrome may deliver a frame out of order: sort by timestamp, so no duration is negative.
+	frames.sort((a, b) => a.t - b.t);
 	const list = frames.map((f, i) => `file '${f.file}'\nduration ${((frames[i + 1]?.t ?? f.t + 0.5) - f.t).toFixed(4)}`);
 	fs.writeFileSync(path.join(dir, 'frames.txt'), list.join('\n') + `\nfile '${frames.at(-1).file}'\n`);
 	const [cx, cy, cw, ch] = [x0, y0, x1 - x0, y1 - y0].map((v) => Math.round(v * DPR / 2) * 2);
@@ -163,17 +165,20 @@ async function record(name, { url, crop, cropY, setup, act, posterAt, dir: outDi
 }
 
 const clips = {
-	// The overview of the web UI: the header from left to right.
+	// The overview of the web UI: the header from left to right: the logo, the project, the
+	// graph status and, on the right, the hierarchy view.
 	'cast-header': {
 		dir: 'web-ui',
 		url: SEL,
 		cropY: [0, 440],
 		act: async ({ hover, page, wait }) => {
-			await hover(page.getByRole('link', { name: /hierograph/ }).first(), 900);
+			await hover(page.getByRole('link', { name: 'Hierograph' }).first(), 900);
 			await wait(1100);
-			await hover(page.getByRole('button', { name: /^Hierarchy view/ }), 900);
+			await hover(page.locator('header span[title]').first(), 700);
 			await wait(1100);
 			await hover(page.getByRole('button', { name: /Show the server's status/ }), 700);
+			await wait(1100);
+			await hover(page.getByRole('button', { name: /^Hierarchy view/ }), 900);
 			await wait(800);
 		},
 	},
@@ -384,7 +389,7 @@ const clips = {
 };
 
 // Stills: a zoomed screenshot of one element, with some of the page around it.
-async function still(name, { url, dir = 'web-ui', target, from, pad = 14, scale = 3 }) {
+async function still(name, { url, dir = 'web-ui', target, from, to, pad = 14, scale = 3 }) {
 	const context = await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: scale });
 	const page = await context.newPage();
 	await page.goto(url);
@@ -393,20 +398,22 @@ async function still(name, { url, dir = 'web-ui', target, from, pad = 14, scale 
 	const b = await target(page).boundingBox();
 	// `from`: start the shot at the left edge of this element instead (less `pad`).
 	if (from) { const f = await from(page).boundingBox(); const right = b.x + b.width; b.x = f.x; b.width = right - f.x; }
+	// `to`: end the shot at the right edge of this element instead (plus a margin).
+	if (to) { const t = await to(page).boundingBox(); b.width = t.x + t.width + 40 - b.x; }
 	const file = path.join(ASSETS, dir, `${name}.png`);
-	const left = from ? Math.max(0, b.x - 40) : b.x - pad;
+	const left = from ? Math.max(0, b.x - 40) : Math.max(0, b.x - pad);
 	await page.screenshot({ path: file, clip: { x: left, y: Math.max(0, b.y - pad), width: b.x + b.width + pad - left, height: b.height + 2 * pad } });
 	await context.close();
 	console.log(`${name}: ${path.relative(ASSETS, file)}`);
 }
 
 const stills = {
-	// The header alone, at the full width: the graph status with its green dot at the right.
+	// The header's left side: the logo, the project and the graph status with its green dot.
 	'header': {
 		url: SEL, pad: 0, scale: 2,
 		target: (page) => page.locator('header').first(),
-		// Only its right side: from a little before the hierarchy view to the status.
-		from: (page) => page.getByRole('button', { name: /^Hierarchy view/ }),
+		// Only up to a little after the status.
+		to: (page) => page.getByRole('button', { name: /Show the server's status/ }),
 	},
 };
 

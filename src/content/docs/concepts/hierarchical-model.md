@@ -5,7 +5,7 @@ description: Nodes, the hierarchy, and how Hierograph rolls type-level dependenc
 
 Hierograph models your system as a tree, and attaches weighted dependencies to it.
 
-![A tree: the root hierograph with the packages scanner and model. scanner holds BytecodeScanner and ClassVisitor, model holds TypeNode and HierarchyModel. Two dotted class-to-class dependencies, ClassVisitor to TypeNode and BytecodeScanner to HierarchyModel, roll up into one red aggregated dependency from scanner to model, labeled 2.](../../../assets/the-hierarchical-model/hierarchical-graph.png)
+![A tree: the root hierograph with the packages scanner and model. scanner holds BytecodeScanner and ClassVisitor, model holds TypeNode and HierarchyModel. Two dotted class-to-class dependencies, ClassVisitor to TypeNode and BytecodeScanner to HierarchyModel, roll up into one red aggregated dependency from scanner to model, labeled 2.](../../../assets/the-hierarchical-model/hierograph-dependencies.svg)
 
 ## The hierarchy
 

@@ -108,6 +108,8 @@ await wait(200);
 await browser.close();
 
 // ffmpeg concat list: each frame lasts until the next one arrives.
+// Chrome may deliver a frame out of order: sort by timestamp, so no duration is negative.
+frames.sort((a, b) => a.t - b.t);
 const lines = [];
 for (let i = 0; i < frames.length; i++) {
 	const d = i + 1 < frames.length ? frames[i + 1].t - frames[i].t : 0.5;
