@@ -126,3 +126,54 @@ p:has(> .hg-prompt) + *,
 	font-style: normal;
 	color: var(--sl-color-accent);
 }
+
+/* The landing page's hero: one centered column, the tile on top, then the headline,
+   which leads, the tagline and the buttons. */
+.hero {
+	grid-template-columns: 100%;
+	gap: 1.5rem;
+	padding-block: clamp(2rem, calc(1rem + 6vmin), 5rem) 1.5rem;
+}
+.hero > img {
+	order: 0;
+	width: clamp(4rem, 8vw, 5.5rem);
+}
+.hero .stack {
+	text-align: center;
+}
+.hero .copy {
+	align-items: center;
+}
+.hero .copy > * {
+	max-width: 60ch;
+}
+.hero h1 {
+	font-size: clamp(var(--sl-text-3xl), calc(0.5rem + 4vw), var(--sl-text-5xl));
+}
+.hero .actions {
+	justify-content: center;
+}
+
+/* The landing page stays centered below the hero: its headings, the install command and
+   the line about the demo. */
+/* Starlight wraps each heading, with its anchor link, in .sl-heading-wrapper. */
+:root:has(.hero) .sl-markdown-content .sl-heading-wrapper.level-h2 {
+	justify-content: center;
+	text-align: center;
+	/* Balance the room Starlight keeps for the anchor icon on the right. */
+	padding-inline-start: var(--sl-anchor-icon-space);
+}
+.hg-install {
+	max-width: 48rem;
+	margin-inline: auto;
+	text-align: center;
+	color: var(--sl-color-gray-2);
+}
+.hg-install .expressive-code {
+	text-align: start;
+}
+.sl-markdown-content .hg-demo-note {
+	margin-top: 0.5rem;
+	text-align: center;
+	color: var(--sl-color-gray-2);
+}

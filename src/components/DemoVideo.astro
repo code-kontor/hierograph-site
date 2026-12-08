@@ -1,13 +1,13 @@
 ---
-// The landing page's demo clip: silent, looping, like an animated GIF.
-// Regenerate it with `npm run demo` (see demo/README.md).
+// The landing page's demo clip: silent and looping, like an animated GIF. It starts when
+// it scrolls into view and pauses when it leaves. Regenerate it with `npm run demo` (see
+// demo/README.md).
 import video from '../assets/demo.mp4';
 import poster from '../assets/demo-poster.jpg';
 ---
 
 <video
 	class="hg-demo"
-	autoplay
 	loop
 	muted
 	playsinline
@@ -19,20 +19,32 @@ import poster from '../assets/demo-poster.jpg';
 </video>
 
 <script>
-	// Respect reduced motion: show the poster and let the visitor start it.
+	const videos = document.querySelectorAll<HTMLVideoElement>('video.hg-demo');
 	if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-		for (const v of document.querySelectorAll<HTMLVideoElement>('video.hg-demo')) {
-			v.pause();
-			v.removeAttribute('autoplay');
-			v.controls = true;
-		}
+		// Respect reduced motion: show the poster and let the visitor start it.
+		for (const v of videos) v.controls = true;
+	} else {
+		// Play while at least half of it is on screen.
+		const seen = new IntersectionObserver(
+			(entries) => {
+				for (const { target, isIntersecting } of entries) {
+					const v = target as HTMLVideoElement;
+					if (isIntersecting) v.play().catch(() => (v.controls = true));
+					else v.pause();
+				}
+			},
+			{ threshold: 0.5 },
+		);
+		for (const v of videos) seen.observe(v);
 	}
 </script>
 
 <style>
 	.hg-demo {
 		display: block;
-		width: 100%;
+		/* The whole clip fits one screen, below the header and the heading. */
+		width: min(100%, calc((100svh - 10rem) * 1.6));
+		margin-inline: auto;
 		aspect-ratio: 16 / 10;
 		border-radius: 0.75rem;
 		border: 1px solid var(--sl-color-gray-5);

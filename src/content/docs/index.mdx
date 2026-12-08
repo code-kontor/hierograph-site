@@ -3,10 +3,11 @@ title: See the architecture of your JVM codebase
 description: Hierograph makes the architecture of a JVM codebase visible, to you and to your AI agent.
 template: splash
 hero:
-  tagline: Hierograph models your Java or Kotlin project as a hierarchy of modules, packages, types and members, with every dependency at every level. Your AI agent queries it as an MCP server; you explore it in the web UI. Both see the same graph.
+  tagline: Hierograph models your Java or Kotlin project as a hierarchy of modules, packages, types and members, with every dependency at every level. Your AI agent queries it over MCP, you explore it in the web UI, and both see the same graph.
   image:
-    light: ../../assets/logo-light.svg
-    dark: ../../assets/logo-dark.svg
+    light: ../../assets/tile-light.svg
+    dark: ../../assets/tile-dark.svg
+    alt: Hierograph
   actions:
     - text: Get started
       link: /getting-started/introduction/
@@ -20,7 +21,20 @@ hero:
 import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
 import DemoVideo from '../../components/DemoVideo.astro';
 
-## See it in action
+<div class="hg-install">
+
+Install the plugin for Claude Code:
+
+```bash frame="none"
+claude plugin marketplace add code-kontor/hierograph
+claude plugin install hierograph@code-kontor
+```
+
+</div>
+
+## Watch the demo
+
+<p class="hg-demo-note">19 seconds, no sound: ask your agent, then follow its link into the web UI.</p>
 
 <DemoVideo />
 
