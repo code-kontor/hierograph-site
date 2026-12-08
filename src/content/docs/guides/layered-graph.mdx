@@ -1,0 +1,43 @@
+---
+draft: true
+title: Layered dependency graph
+description: An interactive page that draws your modules in levels, with every arrow pointing down.
+---
+
+import Embed from '../../../components/Embed.astro';
+
+The **layered dependency graph** draws a set of modules or packages in horizontal
+levels. Level 0 at the bottom holds everything that depends on nothing else in the
+set, and every arrow points down. You see layering violations and hub modules without
+tracing individual lines.
+
+## Ask for one
+
+- *"Draw the layered dependency graph of the modules."*
+- *"Draw the layered graph of the modules, grouped by the `multi-modules` view."*
+
+The `hierograph-structure` skill writes the graph as one self-contained HTML file.
+The page carries its data inline, so you can commit it, email it, or open it from
+disk years later.
+
+## Example
+
+Hierograph's own 13 main modules, on 7 levels, without cycles:
+
+<Embed src="/examples/hierograph-modules-layered.html" title="Hierograph module dependencies" />
+
+## What you can do on the page
+
+- Click a node to highlight what it uses and what uses it.
+- Search for a node by name.
+- Thin out light edges to see the heavy dependencies.
+- Hide the test modules, which have a dashed outline.
+
+## Groups
+
+The graph can draw groups as boxes around their members:
+
+- **From a view:** each group of a [view](/concepts/views/) becomes a box. Prefer this:
+  the same view then drives the DSM and every other tool.
+- **Pinned groups:** you can ask for a set of modules, such as all API modules, to sit
+  together on one level.

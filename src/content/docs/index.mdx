@@ -1,0 +1,54 @@
+---
+title: See the architecture of your JVM codebase
+description: Hierograph makes the architecture of a JVM codebase visible, to you and to your AI agent.
+template: splash
+hero:
+  tagline: Hierograph models your Java or Kotlin project as a hierarchy of modules, packages, types and members, and rolls every dependency up to any level of it. It's an MCP server, so you and your AI agent ask the same questions and get the same answers.
+  image:
+    light: ../../assets/logo-light.svg
+    dark: ../../assets/logo-dark.svg
+  actions:
+    - text: Get started
+      link: /getting-started/introduction/
+      icon: right-arrow
+    - text: View on GitHub
+      link: https://github.com/code-kontor/hierograph
+      icon: external
+      variant: minimal
+---
+
+import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
+import DemoVideo from '../../components/DemoVideo.astro';
+
+## See it in action
+
+<DemoVideo />
+
+## What you can do with it
+
+<CardGrid>
+	<Card title="Explore it in the browser" icon="seti:graphql">
+		The web UI shows what any module, package or type uses and what uses it, rolled up
+		to any level, down to the single reference. Your agent links you straight into it.
+	</Card>
+	<Card title="Try a restructuring first" icon="random">
+		Move packages and types into new modules virtually. Hierograph shows the new
+		dependencies and every cycle the move would create, before you change any code.
+	</Card>
+	<Card title="Ask at any level" icon="magnifier">
+		How coupled are two modules? Why does A depend on B? What breaks if this class
+		changes? You get answers at the module, package, type or member level.
+	</Card>
+	<Card title="Always current" icon="rocket">
+		Hierograph watches your build output. Recompile a class in your IDE, and the
+		model updates within seconds.
+	</Card>
+</CardGrid>
+
+## Next steps
+
+<CardGrid>
+	<LinkCard title="The web UI" href="/web-ui/overview/" description="Open it, read the graph status, and explore your dependencies." />
+	<LinkCard title="Get started" href="/getting-started/setup/" description="Install the skills, and let your agent set up the server." />
+	<LinkCard title="How it works" href="/concepts/how-it-works/" description="Bytecode scanning, the build manifest, and the in-memory model." />
+</CardGrid>

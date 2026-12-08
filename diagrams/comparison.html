@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Two views of the same modules</title>
+<!-- A comparison image for the docs: the web UI's hierarchy tree in two views, with a
+     labeled arrow between them, in the style of the "How it works" diagram.
+     diagrams/render.mjs takes the two screenshots and calls show() with them. -->
+<style>
+	@font-face { font-family: PlexMono; src: url(fonts/ibm-plex-mono-latin-400-normal.woff2); font-weight: 400; }
+	:root { --red: #c0391f; }
+	* { box-sizing: border-box; }
+	body { margin: 0; background: #fff; }
+	#diagram { display: inline-grid; grid-template-columns: auto var(--gap, 120px) auto; align-items: start;
+		padding: 52px 72px 56px; background: #fff; }
+	.shot img { display: block; border: 1px solid #dfe2e6; border-radius: 6px; }
+	/* The arrow between the trees: what the second view does. */
+	.arrow { position: relative; height: 120px; }
+	.arrow .line { position: absolute; left: 14px; right: 14px; top: 60px; height: 1.5px; background: var(--red); }
+	.arrow .line::after { content: ""; position: absolute; right: -1px; top: -5px;
+		border-left: 9px solid var(--red); border-top: 5.5px solid transparent; border-bottom: 5.5px solid transparent; }
+	.arrow .label { position: absolute; left: 0; right: 0; text-align: center;
+		font: 400 12px/1.5 PlexMono, monospace; color: var(--red); }
+	.arrow .above { bottom: 70px; }
+	.arrow .below { top: 70px; }
+</style>
+</head>
+<body>
+<div id="diagram">
+	<div class="shot" id="left"><img alt=""></div>
+	<div class="arrow" id="arrow">
+		<div class="label above"></div>
+		<div class="line"></div>
+		<div class="label below"></div>
+	</div>
+	<div class="shot" id="right"><img alt=""></div>
+</div>
+<script>
+	// left, right: { src, width, height } of the screenshots (CSS pixels); above, below: the
+	// arrow's labels, lines separated by \n; gap: the arrow's width; arrowAt: its height,
+	// from the top of the trees (default: halfway down the shorter one).
+	window.show = ({ left, right, above, below, gap, arrowAt }) => {
+		for (const [id, shot] of [['left', left], ['right', right]]) {
+			const img = document.querySelector(`#${id} img`);
+			img.src = shot.src;
+			img.style.width = shot.width + 'px';
+			img.style.height = shot.height + 'px';
+		}
+		const lines = (el, text) => { el.textContent = ''; text.split('\n').forEach((t, i) => { if (i) el.append(document.createElement('br')); el.append(t); }); };
+		lines(document.querySelector('.arrow .above'), above);
+		lines(document.querySelector('.arrow .below'), below);
+		if (gap) document.getElementById('diagram').style.setProperty('--gap', gap + 'px');
+		const at = arrowAt ?? Math.min(left.height, right.height) / 2;
+		document.getElementById('arrow').style.marginTop = (at - 60) + 'px';
+		return Promise.all([...document.images].map((i) => i.decode()));
+	};
+</script>
+</body>
+</html>

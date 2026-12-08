@@ -1,0 +1,65 @@
+---
+/**
+ * One question to the agent and its (shortened) answer, styled as a session in a
+ * terminal: the question after a prompt sign, the answer below it, indented.
+ * The question is the `q` prop; the answer is the slot, in Markdown.
+ */
+interface Props {
+	q: string;
+}
+const { q } = Astro.props;
+---
+
+<div class="hg-term">
+	<p class="hg-term-q"><span class="hg-term-sign" aria-hidden="true">&gt;</span>{q}</p>
+	<div class="hg-term-a"><span class="hg-term-sign" aria-hidden="true">⏺</span><div><slot /></div></div>
+</div>
+
+<style>
+	.hg-term {
+		padding: 0.9rem 1.1rem;
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.5rem;
+		background: var(--sl-color-gray-7, var(--sl-color-gray-6));
+		color: var(--sl-color-gray-2);
+		font-family: var(--__sl-font-mono);
+		font-size: var(--sl-text-sm);
+		line-height: 1.6;
+	}
+	.hg-term > * {
+		display: grid;
+		grid-template-columns: 1.4rem 1fr;
+		margin: 0;
+	}
+	.hg-term-q {
+		color: var(--sl-color-white);
+		font-weight: 600;
+	}
+	.hg-term-q .hg-term-sign {
+		color: var(--sl-color-accent);
+	}
+	.hg-term-a {
+		margin-top: 0.7rem !important;
+	}
+	.hg-term-a .hg-term-sign {
+		color: var(--sl-color-gray-4);
+		font-size: 0.8em;
+		line-height: 2;
+	}
+	.hg-term-a :global(p) {
+		margin: 0;
+	}
+	.hg-term-a :global(p + p) {
+		margin-top: 0.5rem;
+	}
+	.hg-term-a :global(code) {
+		padding: 0;
+		border: 0;
+		background: none;
+		color: var(--sl-color-accent-high);
+		font-size: inherit;
+	}
+	.hg-term-a :global(strong) {
+		color: var(--sl-color-white);
+	}
+</style>

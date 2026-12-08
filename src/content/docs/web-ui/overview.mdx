@@ -1,0 +1,145 @@
+---
+title: The web UI
+description: Open Hierograph's web UI, read its header and the graph status, and choose a hierarchy view.
+---
+
+import Screencast from '../../../components/Screencast.astro';
+import castHeader from '../../../assets/web-ui/cast-header.mp4';
+import castHeaderPoster from '../../../assets/web-ui/cast-header.jpg';
+import castStatus from '../../../assets/web-ui/cast-status.mp4';
+import castStatusPoster from '../../../assets/web-ui/cast-status.jpg';
+import castViews from '../../../assets/web-ui/cast-views.mp4';
+import castViewsPoster from '../../../assets/web-ui/cast-views.jpg';
+
+Every Hierograph server also serves a web UI. It shows the same graph your agent
+works on: you can look at a module's dependencies yourself, or follow a link the
+agent gives you. The UI only reads the graph; it never changes your code or your
+agent's session.
+
+:::tip[Just ask your agent]{icon="rocket"}
+Ask a question about your architecture, and your agent links you straight into the
+web UI, for example:
+
+<code class="hg-prompt">What does the graph service depend on? Show me in the web UI.</code>
+:::
+
+This page covers what applies to the whole UI: how to open it, the header, the graph
+status and the hierarchy view. Its main page, the
+[Dependency explorer](/web-ui/dependency-explorer/), has a chapter of its own.
+
+## Open the UI
+
+The server serves the UI at `http://localhost:8765/ui/`, or at the port you
+specified. It opens on the Dependency explorer.
+
+There are two more ways in:
+
+- **From your agent.** When an answer is easier to read as a picture, the agent can
+  hand you a link straight into the UI, with the selection and the filters already
+  set.
+- **From the status panel.** The **Server** tab lists the UI's URL next to the MCP
+  URL.
+
+The UI needs no login and no build of its own. It runs as long as the server runs.
+
+## Read the header
+
+<Screencast src={castHeader} poster={castHeaderPoster} caption="The header from left to right: the project, the hierarchy view and the graph status." />
+
+The header shows, from left to right:
+
+- **The project** the server serves, such as `hierograph – io.hierograph`: the name of
+  the workspace folder. Point at it to see the full path. A click on it brings you back
+  to the start page.
+- **Hierarchy view**: the view the UI shows the graph in. See
+  [Choose a hierarchy view](#choose-a-hierarchy-view).
+- **The graph status**: whether the graph is current.
+
+## Check the graph status
+
+The status at the right end of the header tells you whether what you see is current.
+A green dot and **Graph loaded** mean it is:
+
+![The right side of the header: the hierarchy view and the graph status with a green dot and "Graph loaded".](../../../assets/web-ui/header.png)
+
+All states:
+
+| Status | Means |
+|--------|-------|
+| **Graph loaded**, green dot | The graph is current. |
+| **Updating graph**, yellow dot | The server is updating the graph after a change, for example because you compiled a module. The UI shows the new graph when the update is done. |
+| **No graph loaded**, red dot | The server has no graph yet, for example while it starts. The pages appear as soon as there is one. |
+| **Server not reachable**, red dot | The UI can't reach the server. It keeps checking, and continues as soon as the server answers. |
+
+A warning sign instead of the dot names something that needs your attention:
+
+- **Artifacts not compiled yet**: some modules have no compiled classes, so they
+  aren't in the graph. Build them, and the server picks them up.
+- **Server built from uncommitted changes**: the server is a development build.
+
+You don't need to reload the page: the UI checks the status on its own and follows
+every update of the graph.
+
+### Open the status panel
+
+Click the status to open the status panel. It opens on the tab that explains a
+warning, otherwise on **Graph**.
+
+<Screencast src={castStatus} poster={castStatusPoster} caption="Click the graph status to open the status panel. It opens on Graph; then Workspace, Server and JVM. Esc closes it." />
+
+The tabs show:
+
+- **Graph**: the state, the generation, when it was loaded, and the number of
+  modules, packages and types. If the current view leaves nodes out, it says how
+  many.
+- **Workspace**: the project's path, where the graph comes from (for example the
+  build manifest), whether tests are included, how many build outputs were scanned,
+  and how the server watches for changes. Modules that aren't compiled yet are listed
+  here.
+- **Server**: the server's version and commit, when it started, the MCP URL, the UI
+  URL and its state folder.
+- **JVM**: the server's memory, CPU load, threads, uptime and Java version, and its
+  garbage collections. **Run GC** runs a collection on the server, so **Kept after
+  GC** shows what is really kept.
+
+`Esc` or a click outside the panel closes it.
+
+## Choose a hierarchy view
+
+A [view](/concepts/views/) regroups the hierarchy. It doesn't change any dependency,
+only where the nodes sit. To change the view, click its name next to **Hierarchy
+view** in the header.
+
+<Screencast src={castViews} poster={castViewsPoster} caption="Open the hierarchy view menu, switch to multi-modules, and back to multi-modules-no-test." />
+
+The menu always offers `default`: the hierarchy as scanned from the build, with the
+modules side by side. Every other entry is a view of your project.
+
+:::note[Only `default` in the menu?]
+Then your project has no [view](/concepts/views/) yet. Ask your agent for one, for
+example:
+
+<code class="hg-prompt">Group the modules by their Maven aggregator and leave out the test modules. Save it as a project view.</code>
+
+Reload the page to see it in the menu.
+:::
+
+Each entry lists its groups, what it excludes and its description. Choosing a view
+affects only the UI, not your agent's session. Each page comes back the way you last
+left it in that view.
+
+The view is part of the URL (`?view=multi-modules-no-test`). If a URL names a view
+that doesn't exist, or one that is invalid, the UI says so and lists the problems.
+**Show without a hierarchy view** opens the same page in the `default` view.
+
+## Share what you see
+
+Everything you see is in the page's URL: the view, the selection, the open rows and
+the filters, even an open status panel. Copy the URL or bookmark it to come back to
+the same state later.
+
+## Next steps
+
+- [The Dependency explorer](/web-ui/dependency-explorer/): explore what a module,
+  package or type uses and what uses it.
+- [Views](/concepts/views/): define your own regrouping of the hierarchy.

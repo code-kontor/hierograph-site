@@ -1,0 +1,318 @@
+---
+title: The Dependency explorer
+description: Explore what a module, package or type uses and what uses it, down to the individual references, in Hierograph's web UI.
+---
+
+import Screencast from '../../../components/Screencast.astro';
+import castStart from '../../../assets/dependency-explorer/cast-start.mp4';
+import castStartPoster from '../../../assets/dependency-explorer/cast-start.jpg';
+import castArcs from '../../../assets/dependency-explorer/cast-arcs.mp4';
+import castArcsPoster from '../../../assets/dependency-explorer/cast-arcs.jpg';
+import castTrees from '../../../assets/dependency-explorer/cast-trees.mp4';
+import castTreesPoster from '../../../assets/dependency-explorer/cast-trees.jpg';
+import castKinds from '../../../assets/dependency-explorer/cast-kinds.mp4';
+import castKindsPoster from '../../../assets/dependency-explorer/cast-kinds.jpg';
+import castMenu from '../../../assets/dependency-explorer/cast-menu.mp4';
+import castMenuPoster from '../../../assets/dependency-explorer/cast-menu.jpg';
+import castGestures from '../../../assets/dependency-explorer/cast-gestures.mp4';
+import castGesturesPoster from '../../../assets/dependency-explorer/cast-gestures.jpg';
+import castSelect from '../../../assets/dependency-explorer/cast-select.mp4';
+import castSelectPoster from '../../../assets/dependency-explorer/cast-select.jpg';
+import castCycle from '../../../assets/dependency-explorer/cast-cycle.mp4';
+import castCyclePoster from '../../../assets/dependency-explorer/cast-cycle.jpg';
+import castPick from '../../../assets/dependency-explorer/cast-pick.mp4';
+import castPickPoster from '../../../assets/dependency-explorer/cast-pick.jpg';
+import castDirection from '../../../assets/dependency-explorer/cast-direction.mp4';
+import castDirectionPoster from '../../../assets/dependency-explorer/cast-direction.jpg';
+import castIgnore from '../../../assets/dependency-explorer/cast-ignore.mp4';
+import castIgnorePoster from '../../../assets/dependency-explorer/cast-ignore.jpg';
+import castGroup from '../../../assets/dependency-explorer/cast-group.mp4';
+import castGroupPoster from '../../../assets/dependency-explorer/cast-group.jpg';
+import castCollapse from '../../../assets/dependency-explorer/cast-collapse.mp4';
+import castCollapsePoster from '../../../assets/dependency-explorer/cast-collapse.jpg';
+
+The **Dependency explorer** is where Hierograph's web UI opens. You pick a node in the
+hierarchy, and the explorer shows what uses it and what it uses, rolled up to whatever
+level you like, down to the individual references in the code.
+
+:::tip[Just ask your agent]{icon="rocket"}
+Ask about a dependency, and your agent links you into the explorer with it already
+selected, for example:
+
+<code class="hg-prompt">Which classes of the graph service use the hierarchical graph model? Show me in the web UI.</code>
+:::
+
+The explorer has three panes:
+
+- **Hierarchy**, on the left: the modules, packages and types of the current
+  hierarchy view, as a tree.
+- **Dependencies**, at the top right: three trees for the selected node. They show
+  what uses it, the node itself, and what it uses.
+- **The dependency list**, at the bottom right: the same dependencies, one row per
+  pair of types, with the kinds of reference behind each one.
+
+<Screencast src={castStart} poster={castStartPoster} caption="The Dependency explorer with nothing selected. A row's chevron expands it without selecting it." />
+
+## Choose a hierarchy view
+
+To change the view, click its name next to **Hierarchy view** in the header. See
+[the overview](/web-ui/overview/#choose-a-hierarchy-view). The explorer comes back the
+way you last left it in that view.
+
+## Read the hierarchy
+
+The tree lists the top-level nodes of the view: its groups, or the modules if the view
+has no groups, and **External Types**, the library types your code references. Expand
+a row to see the modules, packages and types below it.
+
+Siblings are always in **dependency order**: the row on top uses the others, and the
+rows at the bottom use none of their siblings. Read the tree from top to bottom, and
+you read the layers of your code.
+
+Chains of packages that hold nothing but one more package are folded into one row,
+such as `com.example.app.billing` instead of four nested rows. The row's tooltip names
+the packages it stands for. The tree stops at the types.
+
+To expand or collapse a row without selecting it, click its chevron, icon or indent.
+A double-click on the name expands or collapses the row and selects it.
+
+## Select a node
+
+Click a row to select it: a module, a package or a type.
+
+<Screencast src={castSelect} poster={castSelectPoster} caption="Click a module in the hierarchy: the arcs and the three trees appear. Point at a row to see its arc at full strength." />
+
+The whole explorer now shows the selection's dependencies:
+
+- The pane's title names the selection: **Dependencies of** and the node's name. The
+  **×** next to it, or `Esc`, clears the selection.
+- The hierarchy draws **arcs** from the selection to the rows it's connected to.
+- The three trees show its incoming and outgoing dependencies. The direction switch
+  in the title bar counts them.
+- The list below shows them one type pair at a time.
+
+A **dependency**, in the explorer, is one pair of types: one type uses another. One
+dependency usually stands for several **references**, such as calls, field reads or
+parameter types. The trees and the list count dependencies; the list also counts the
+references behind them.
+
+### The arcs in the hierarchy
+
+The arcs show where the selection's dependencies lead, without leaving the tree:
+
+<Screencast src={castArcs} poster={castArcsPoster} caption="Point at a row to see its arc at full strength. Expand a group, and the arcs follow to its modules." />
+
+- **Blue** arcs lead to what the selection uses. **Gray** arcs come from what uses
+  it. The arrowhead is always on the row that's depended on.
+- An arc that follows the dependency order, from a row to one below it, runs to the
+  right with a solid line. An arc **against** the order, from a row to one above it,
+  runs to the left and is dashed. Dashed arcs are the ones to look at.
+- Point at one end of an arc to show it at full strength.
+- Arcs go to the visible rows only. Expand a row to see which of its children the
+  dependencies lead to.
+
+If no arc is dashed, the arcs say what the order already suggests: the rows above
+the selection use it, and the rows below it are what it uses.
+
+### Cycles
+
+When siblings depend on each other in a cycle, the tree marks them with a colored
+bar and a cycle icon. Click the bar to draw the arcs between the cycle's members,
+including the ones that close it against the order.
+
+<Screencast src={castCycle} poster={castCyclePoster} caption="Open a package, then click the cycle bar beside its rows: the arcs show how the cycle closes." />
+
+Some cycles are mild, such as a Kotlin class and its companion object, which often
+use each other. A cycle between packages or modules usually needs more attention.
+
+## The three dependency trees
+
+The Dependencies pane reads from left to right, in the direction the dependencies go.
+The arrows between the column headings show that direction.
+
+<Screencast src={castTrees} poster={castTreesPoster} caption="Expand rows in Used by and Uses to see where the dependencies come from and where they go." />
+
+| Column | Shows |
+|--------|-------|
+| **Used by** | The nodes that depend on the selection: the sources of its incoming dependencies. |
+| **Selection** | The selected node itself, with its own packages and types below it. |
+| **Uses** | The nodes the selection depends on: the targets of its outgoing dependencies. |
+
+The number on a row counts the selection's dependencies the row holds. Point at the
+number to see the references behind it. Expand a row to see how its count splits
+over its children. **External Types** in **Uses** often holds most of the outgoing
+dependencies: the ones into libraries.
+
+All three trees are folded and ordered like the hierarchy. Each one scrolls and
+expands on its own. Dependencies between the selection's own parts aren't counted,
+only the ones that cross its border.
+
+## Pick a row to trace a dependency
+
+The trees answer "what uses what". To ask **which part uses which**, pick a row: click
+it in any of the three trees. The other trees then keep dark only the rows connected
+to your pick and fade the rest. The list below narrows to the pick's dependencies.
+
+<Screencast src={castPick} poster={castPickPoster} caption="Pick a module in Uses, then ⌘-click another one to add it. The list narrows to their dependencies. Esc drops the picks." />
+
+A pick in **Uses** shows only the selection's dependencies on the picked node, and
+switches the list to the outgoing tab; a pick in **Used by** works the same way for
+the incoming dependencies. The picked row is marked with a dark gray bar, not with
+the blue of the selection. A pick is a filter, not a new selection.
+
+- Click the picked row again to drop the pick.
+- `⌘`-click (or `Ctrl`-click on Windows and Linux) adds another row to the picks, or
+  takes one out. Picks in one tree narrow together.
+- A plain click picks in one direction at a time: a pick in **Used by** drops the
+  picks in **Uses**, and the other way round. Use `⌘`-click to keep both.
+- A collapsed row above a pick carries the pick's bar. Its context menu's **Reveal
+  the pick** opens the rows down to it.
+- `Esc` drops all picks. Press it again to clear the selection.
+
+## Show one direction
+
+The switch in the pane's title bar chooses which side the trees show:
+
+| Option | Shows |
+|--------|-------|
+| **Auto** | Both sides if the selection has incoming and outgoing dependencies, otherwise the one it has. This is the default. |
+| **Incoming** (with its count) | Only what uses the selection. |
+| **Both** | What uses the selection and what it uses. |
+| **Outgoing** (with its count) | Only what the selection uses. |
+
+<Screencast src={castDirection} poster={castDirectionPoster} caption="Switch to Outgoing, then to Incoming, then back to Auto." />
+
+The columns don't move: the hidden side's column stays empty, with a muted heading.
+Click that heading to show it again. With both sides shown, you can also hide one by
+clicking the **Used by** or **Uses** heading.
+
+A direction you choose stays for every node you select next, and through a reload.
+Click **Auto** to let the selection decide again.
+
+## Filter
+
+Two kinds of filter narrow everything in the explorer, the arcs included: the
+dependency kinds, and nodes you ignore.
+
+### Dependency kinds
+
+The funnel in the pane's title bar chooses the kinds of reference that count:
+
+<Screencast src={castKinds} poster={castKindsPoster} caption="Choose Usage in the dependency kinds: the counts drop, and the list shows a filter chip." />
+
+The kinds are grouped into **Inheritance** (`extends`, `implements`), **Usage**
+(`calls`, `instantiates`, `reads field`, `casts`, `catches`, `class literal`),
+**Signatures** (`has type`, `parameter type`, `returns`, `type argument`) and
+**Annotations**. The buttons on top choose a group at once. **No annotations** is
+useful to leave out framework annotations such as Spring's.
+
+Only references of the chosen kinds count, in the trees, the arcs and the list. The
+numbers next to the kinds count references, with the other filters applied. While a
+kind filter is set, the funnel says how many kinds are chosen. **Reset** brings back
+all kinds.
+
+### Ignore nodes
+
+Each tree has its own funnel, next to its heading. Click it, or press `/`, to tick the
+nodes to keep and untick the ones to ignore. **Find** narrows the list.
+
+<Screencast src={castIgnore} poster={castIgnorePoster} caption="Open the funnel of Uses, untick External Types and click Done: the outgoing dependencies drop to the ones into the project's own code, and the list shows a filter chip." />
+
+Untick **External Types** to leave out the libraries and see only the dependencies on
+your own code. After **Done**, the heading shows how many nodes are ignored and how
+many dependencies that takes out, such as **1 ignored −372**. The list shows the filter
+as a chip (**1 filter**).
+
+To ignore a single row, right-click it and choose **Ignore**. **Ignore others** keeps
+only that row.
+
+Filters stay while you select other nodes, so you can compare nodes under the same
+conditions; picks are dropped. Clearing the selection clears the filters too. The
+chosen hierarchy view and direction stay.
+
+## Read the dependency list
+
+The list at the bottom shows the dependencies type by type, 50 to a page. It has two
+tabs, **Incoming dependencies** and **Outgoing dependencies**. Picking a row in **Used
+by** opens the incoming tab, and picking one in **Uses** opens the outgoing tab.
+
+Each row is one dependency:
+
+| Column | Shows |
+|--------|-------|
+| **Source** and **Target** | The two types, as `module:package.Class`. Module and package are subdued, and shortened first when space is short. Point at a name to read it in full. |
+| **Kind** | The kinds of reference, most frequent first, for example `calls 4, parameter type 2`. |
+| **References** | How many references the dependency stands for. |
+
+The rows are grouped by the selection's types: by source on the outgoing tab, by
+target on the incoming tab. Only the first row of a group names the type.
+
+Above the table you find:
+
+- The count: dependencies and references. While picks narrow the list, it shows
+  both numbers, such as **33 of 481 dependencies**.
+- At most two chips: one for the picks (**1 pick**), one for the filters that apply to
+  the list (**1 filter**). Click a chip's label to see what it holds and drop single
+  entries. Click its **×** to drop them all.
+- The paging controls.
+
+## Work with the trees
+
+Right-click a row in any tree to open its context menu:
+
+<Screencast src={castMenu} poster={castMenuPoster} caption="Right-click a row in Uses and choose Expand all: everything below it opens, down to the types." />
+
+| Item | Does |
+|------|------|
+| **Select** | Makes the row the selection, as if you'd selected it in the hierarchy. Only in the Selection tree. |
+| **Expand all**, **Collapse all** | Opens or closes the row and everything below it, down to the types. |
+| **Ignore**, **Ignore others** | Takes the row out, or keeps only the row. |
+| **Ignore nodes…** | Opens the tree's checkboxes (`/`). |
+| **Copy** | Copies the row's names and paths. |
+
+The **?** button in each pane's title bar lists all of its gestures:
+
+<Screencast src={castGestures} poster={castGesturesPoster} caption="The ? button in the pane's title bar lists its gestures. Esc closes the list." />
+
+## Select several nodes at once
+
+To see the dependencies of several nodes taken together, `⌘`-click (`Ctrl`-click) them
+in the hierarchy:
+
+<Screencast src={castGroup} poster={castGroupPoster} caption="⌘-click two more modules in the hierarchy: the selection becomes a group of three, with the dependencies that cross its border." />
+
+The group counts only the dependencies that cross its border. The dependencies
+between its members aren't listed: a node that only the other members used drops out
+of **Uses**, and one that only they were used by drops out of **Used by**. That makes
+a group useful to try out a cut: select the nodes you'd move together, and you see
+what would still connect them to the rest.
+
+You can't group a row with one above or below it in the hierarchy. Adding it replaces
+those.
+
+## Make room for the dependencies
+
+On a wide screen, collapse the hierarchy to a narrow rail at the left edge. Use the
+button in its title bar, drag the splitter to the edge, or double-click the splitter.
+The rail names the selection. Click it to bring the hierarchy back.
+
+<Screencast src={castCollapse} poster={castCollapsePoster} caption="Collapse the hierarchy to a rail, and bring it back with a click on the rail." />
+
+## Share what you see
+
+Everything in the explorer is in its URL: the view, the selection, the open rows, the
+picks, the direction and the list's tab. Copy the URL or bookmark it to come back to
+the same state later. Your agent builds the same kind of link with the
+`dependency_view_link` tool.
+
+## Open the explorer from the agent
+
+You can also get there from your agent: when an answer is easier to
+read as a picture, the agent can hand you a link straight into the explorer. That link
+opens the explorer with the selection, the open rows and the filters already set.
+
+## Next steps
+
+- [Views](/concepts/views/): how to define your own regrouping of the hierarchy.
+- [Restructuring views](/concepts/restructuring-views/): move code virtually and check
+  the result.

@@ -1,0 +1,60 @@
+---
+title: Your first questions
+description: Questions to ask your agent once Hierograph is connected.
+---
+
+import Exchange from '../../../components/Exchange.astro';
+
+Once the server is connected, ask your agent in plain words. It picks the tools, reads
+the graph and answers with names and numbers from your build. Here is a short session
+on Hierograph's own code, with the answers shortened.
+
+## Get oriented
+
+<Exchange q="Give me an overview of this codebase's modules.">
+
+13 modules, plus 13 test modules. The main modules fall into four parts: the server
+(5 modules), the graph store (4), the hierarchical graph (2) and build support (2).
+
+</Exchange>
+
+## Trace a dependency
+
+<Exchange q="Why does the graph service depend on the hierarchical graph model?">
+
+Through 33 dependencies between types: 17 classes of the graph service use 5 types of
+the model. Most references go to `HGNode`, 95 of 169. The heaviest users are
+`ParquetNodePropertiesProvider` and `HierarchicalGraphService`.
+
+</Exchange>
+
+## See it in the browser
+
+<Exchange q="Show me that in the web UI.">
+
+Here's a link into the Dependency explorer, with the graph service selected and the
+model picked under **Uses**.
+
+</Exchange>
+
+## Try a restructuring
+
+<Exchange q="What if I moved the detail package out of the store module into its own module? Any new cycles?">
+
+No new cycles. The new module would use the store, facts and archive modules, and
+`io.hierograph.server` would need a dependency on it. The store module's dependency on
+facts drops from 125 to 72.
+
+</Exchange>
+
+## More to ask
+
+- *"If I change this class, what breaks?"*
+- *"Are there package cycles in `MODULE`? Which dependencies cause them?"*
+- *"Group the modules by layer and check that no layer uses one above it."*
+
+## Next steps
+
+- Explore the answers yourself in the [web UI](/web-ui/overview/).
+- Learn how to look at your system [through a view](/concepts/views/).
+- Plan an extraction with a [restructuring view](/concepts/restructuring-views/).

@@ -1,0 +1,42 @@
+---
+// The landing page's demo clip: silent, looping, like an animated GIF.
+// Regenerate it with `npm run demo` (see demo/README.md).
+import video from '../assets/demo.mp4';
+import poster from '../assets/demo-poster.jpg';
+---
+
+<video
+	class="hg-demo"
+	autoplay
+	loop
+	muted
+	playsinline
+	preload="metadata"
+	poster={poster.src}
+	aria-label="An agent answers with a link into Hierograph's web UI; the Dependency explorer shows what a module uses, and picking a module traces its dependencies down to the classes"
+>
+	<source src={video} type="video/mp4" />
+</video>
+
+<script>
+	// Respect reduced motion: show the poster and let the visitor start it.
+	if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+		for (const v of document.querySelectorAll<HTMLVideoElement>('video.hg-demo')) {
+			v.pause();
+			v.removeAttribute('autoplay');
+			v.controls = true;
+		}
+	}
+</script>
+
+<style>
+	.hg-demo {
+		display: block;
+		width: 100%;
+		aspect-ratio: 16 / 10;
+		border-radius: 0.75rem;
+		border: 1px solid var(--sl-color-gray-5);
+		box-shadow: 0 16px 40px rgb(0 0 0 / 0.25);
+		background: #0f1115;
+	}
+</style>

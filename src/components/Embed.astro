@@ -1,0 +1,14 @@
+---
+// Embeds one of the self-contained HTML pages from public/examples.
+interface Props {
+	src: string;
+	title: string;
+	height?: number;
+}
+const { src, title, height = 640 } = Astro.props;
+---
+
+<iframe class="hg-embed" src={src} title={title} loading="lazy" style={`height: ${height}px`}></iframe>
+<p>
+	<a href={src} target="_blank" rel="noopener">Open “{title}” in a new tab ↗</a>
+</p>

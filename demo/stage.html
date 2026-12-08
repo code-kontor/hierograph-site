@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hierograph demo stage</title>
+<style>
+	:root { --accent: #1c6fd2; --bg: #0f1115; --ink: #e6e8ec; --ink-2: #9aa3b2; }
+	* { box-sizing: border-box; }
+	html, body { margin: 0; height: 100%; background: var(--bg); overflow: hidden;
+		font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif; }
+
+	.scene { position: absolute; inset: 0; transition: opacity 600ms ease; }
+	.hidden { opacity: 0; pointer-events: none; }
+
+	/* Scene 1: a terminal with the agent. */
+	#term-scene { display: grid; place-items: center;
+		background: radial-gradient(1200px 700px at 50% 30%, #1a2333 0%, var(--bg) 70%); }
+	.window { width: 980px; border-radius: 14px; overflow: hidden; background: #15181e;
+		border: 1px solid #2a2f3a; box-shadow: 0 30px 80px rgb(0 0 0 / 0.55); }
+	.titlebar { height: 40px; display: flex; align-items: center; gap: 8px; padding: 0 16px;
+		background: #1c2028; border-bottom: 1px solid #2a2f3a; }
+	.dot { width: 12px; height: 12px; border-radius: 50%; }
+	.titlebar span { margin-left: 12px; color: var(--ink-2); font-size: 13px; }
+	.term { padding: 28px 32px; min-height: 360px; color: var(--ink);
+		font: 20px/1.6 "SF Mono", "JetBrains Mono", Menlo, monospace; }
+	.prompt { color: #c9d1dc; }
+	.prompt b { color: var(--accent); filter: brightness(1.5); }
+	.caret { display: inline-block; width: 10px; height: 22px; background: #c9d1dc;
+		vertical-align: -4px; animation: blink 1s steps(1) infinite; }
+	@keyframes blink { 50% { opacity: 0; } }
+	.line { opacity: 0; transform: translateY(6px); transition: all 300ms ease; margin-top: 6px; }
+	.line.on { opacity: 1; transform: none; }
+	.tool { color: var(--ink-2); }
+	.tool i { font-style: normal; color: #7fb2f0; }
+	.ok { color: #63d297; }
+
+	/* Scene 2: the web UI, live, in a browser window. */
+	#ui-scene { display: grid; place-items: center;
+		background: radial-gradient(1200px 700px at 50% 30%, #1a2333 0%, var(--bg) 70%); }
+	.browser { width: calc(100% - 40px); height: calc(100% - 40px); display: flex; flex-direction: column;
+		border-radius: 12px; overflow: hidden; background: #fff;
+		border: 1px solid #2a2f3a; box-shadow: 0 30px 80px rgb(0 0 0 / 0.55); }
+	.browser .titlebar { flex: none; }
+	.address { flex: 1; max-width: 620px; margin: 0 auto; height: 26px; border-radius: 7px; background: #262b35;
+		color: var(--ink-2); font-size: 13px; display: flex; align-items: center; padding: 0 12px;
+		white-space: nowrap; overflow: hidden; }
+	.address b { color: var(--ink); font-weight: 500; }
+	.browser iframe { flex: 1; width: 100%; border: 0; display: block; background: #fff; }
+
+	/* Callout */
+	#callout { position: absolute; left: 50%; top: 28px; transform: translate(-50%, -12px) scale(0.96);
+		opacity: 0; transition: all 350ms cubic-bezier(.2,.9,.3,1.3);
+		background: var(--accent); color: #fff; font-weight: 700; font-size: 28px;
+		padding: 12px 26px; border-radius: 12px; box-shadow: 0 12px 30px rgb(0 0 0 / 0.4);
+		white-space: nowrap; z-index: 10; }
+	#callout.on { opacity: 1; transform: translate(-50%, 0) scale(1); }
+	#callout.side { left: auto; right: 24px; top: auto; bottom: 36px; transform: translateY(12px) scale(0.96); font-size: 24px; }
+	#callout.side.on { transform: none; }
+
+	/* End card */
+	#endcard { position: absolute; inset: 0; z-index: 15; display: grid; place-items: center;
+		background: rgb(10 12 16 / 0.78); backdrop-filter: blur(3px); opacity: 0; pointer-events: none; transition: opacity 600ms ease; }
+	#endcard.on { opacity: 1; }
+	#endcard div { text-align: center; color: #fff; }
+	#endcard h1 { margin: 0 0 14px; font-size: 64px; letter-spacing: -0.02em; }
+	#endcard p { margin: 0; font-size: 28px; color: #c9d1dc; }
+	#endcard p b { color: #7fb2f0; }
+
+	/* Cursor: drawn here, moved smoothly by the script. */
+	#cursor { position: absolute; left: 0; top: 0; width: 26px; height: 26px; z-index: 20;
+		pointer-events: none; opacity: 0; transition: opacity 300ms;
+		filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.5)); }
+	#cursor.on { opacity: 1; }
+	.ripple { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%;
+		border: 3px solid var(--accent); pointer-events: none; z-index: 19;
+		animation: ripple 600ms ease-out forwards; }
+	@keyframes ripple { from { transform: scale(0.3); opacity: 1; } to { transform: scale(1.4); opacity: 0; } }
+</style>
+</head>
+<body>
+	<section id="term-scene" class="scene">
+		<div class="window">
+			<div class="titlebar">
+				<div class="dot" style="background:#ff5f57"></div>
+				<div class="dot" style="background:#febc2e"></div>
+				<div class="dot" style="background:#28c840"></div>
+				<span>my-jvm-project — agent</span>
+			</div>
+			<div class="term" id="term">
+				<div class="prompt"><b>&gt;</b> <span id="typed"></span><span class="caret" id="caret"></span></div>
+			</div>
+		</div>
+	</section>
+
+	<section id="ui-scene" class="scene hidden">
+		<div class="browser">
+			<div class="titlebar">
+				<div class="dot" style="background:#ff5f57"></div>
+				<div class="dot" style="background:#febc2e"></div>
+				<div class="dot" style="background:#28c840"></div>
+				<div class="address"><b>localhost:8765</b>/ui/?view=multi-modules-no-test&amp;selected_ids=…</div>
+			</div>
+			<iframe id="ui" title="Hierograph's web UI"></iframe>
+		</div>
+	</section>
+
+	<div id="callout"></div>
+	<div id="endcard"><div><h1>Hierograph</h1><p>Your JVM architecture, <b>for you and your agent</b>.</p></div></div>
+	<svg id="cursor" viewBox="0 0 26 26"><path d="M3 2 L3 21 L8 16.5 L11.5 24 L15 22.5 L11.5 15 L18 15 Z" fill="#fff" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/></svg>
+
+<script>
+	const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+	const $ = (id) => document.getElementById(id);
+	let cx = 640, cy = 420;
+
+	window.stage = {
+		async callout(text, side = false) {
+			const c = $('callout');
+			c.classList.remove('on');
+			await sleep(text && c.textContent ? 250 : 0);
+			if (!text) { c.textContent = ''; return; }
+			c.textContent = text;
+			c.classList.toggle('side', side);
+			c.offsetWidth; // restart the transition
+			c.classList.add('on');
+		},
+		async type(text, ms = 55) {
+			for (const ch of text) { $('typed').textContent += ch; await sleep(ms + Math.random() * 30); }
+		},
+		line(html, cls = '') {
+			$('caret').style.display = 'none';
+			const d = document.createElement('div');
+			d.className = 'line ' + cls;
+			d.innerHTML = html;
+			$('term').appendChild(d);
+			requestAnimationFrame(() => d.classList.add('on'));
+		},
+		// Loads the web UI into the hidden browser window, ready for showUi.
+		loadUi(url) { $('ui').src = url; },
+		showUi() {
+			$('term-scene').classList.add('hidden');
+			$('ui-scene').classList.remove('hidden');
+		},
+		endcard() { $('endcard').classList.add('on'); },
+		cursor(on) { $('cursor').classList.toggle('on', on); },
+		// Ease-in-out move along a slight arc, so the motion reads as a hand, not a robot.
+		async move(x, y, ms = 900) {
+			const x0 = cx, y0 = cy, t0 = performance.now();
+			const bend = Math.min(60, Math.hypot(x - x0, y - y0) * 0.12);
+			while (true) {
+				const t = Math.min(1, (performance.now() - t0) / ms);
+				const e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+				const arc = Math.sin(Math.PI * e) * bend;
+				cx = x0 + (x - x0) * e;
+				cy = y0 + (y - y0) * e - arc;
+				$('cursor').style.transform = `translate(${cx - 3}px, ${cy - 2}px)`;
+				if (t === 1) break;
+				await new Promise(requestAnimationFrame);
+			}
+		},
+		set(x, y) { cx = x; cy = y; $('cursor').style.transform = `translate(${x - 3}px, ${y - 2}px)`; },
+		ripple() {
+			const r = document.createElement('div');
+			r.className = 'ripple';
+			r.style.left = cx + 'px';
+			r.style.top = cy + 'px';
+			document.body.appendChild(r);
+			setTimeout(() => r.remove(), 700);
+		},
+	};
+	stage.set(cx, cy);
+</script>
+</body>
+</html>

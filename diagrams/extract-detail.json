@@ -1,0 +1,59 @@
+{
+  "name": "extract-detail",
+  "description": "multi-modules-no-test, with the detail package moved out of the store module into a module of its own",
+  "restructure": true,
+  "exclude": [
+    "**:test"
+  ],
+  "modules": [
+    {
+      "name": "io.hierograph.graphstore.jvm.detail"
+    }
+  ],
+  "moves": [
+    {
+      "select": {
+        "match": "io.hierograph.graphstore.jvm.detail",
+        "kind": "java.package",
+        "within": "io.hierograph:io.hierograph.graphstore.jvm.store:*"
+      },
+      "to": "io.hierograph.graphstore.jvm.detail"
+    }
+  ],
+  "groups": [
+    {
+      "name": "hierograph-hierarchicalgraph",
+      "members": [
+        "io.hierograph:io.hierograph.hierarchicalgraph.model:**",
+        "io.hierograph:io.hierograph.hierarchicalgraph.algorithms:**"
+      ]
+    },
+    {
+      "name": "hierograph-server",
+      "members": [
+        "io.hierograph:io.hierograph.server.mapping:**",
+        "io.hierograph:io.hierograph.server.views:**",
+        "io.hierograph:io.hierograph.server.graphservice:**",
+        "io.hierograph:io.hierograph.server:**",
+        "io.hierograph:io.hierograph.server.graphql:**"
+      ]
+    },
+    {
+      "name": "hierograph-graphstore",
+      "members": [
+        "io.hierograph:io.hierograph.graphstore.jvm.archive:**",
+        "io.hierograph:io.hierograph.graphstore.jvm.facts:**",
+        "io.hierograph:io.hierograph.graphstore.jvm.store:**",
+        "io.hierograph:io.hierograph.graphstore.jvm.scanner:**",
+        "io.hierograph.graphstore.jvm.detail"
+      ]
+    },
+    {
+      "name": "hierograph-build-support",
+      "members": [
+        "io.hierograph:io.hierograph.manifest:**",
+        "io.hierograph:hierograph-maven-plugin:**"
+      ]
+    }
+  ]
+}
