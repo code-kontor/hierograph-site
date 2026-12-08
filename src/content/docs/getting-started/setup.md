@@ -12,15 +12,24 @@ you. Without skills, or to run the server yourself, see
 
 ## Claude Code
 
-1. Install the Hierograph plugin, which brings the skills:
+1. Install the Hierograph plugin, which brings the skills. Start Claude Code with
+   `claude`, and type these commands at its prompt:
 
-   ```bash
+   ```text
    /plugin marketplace add code-kontor/hierograph
    /plugin install hierograph@code-kontor
    ```
 
-2. In the project you want to analyze, run `/hierograph:hierograph-bootstrap`. The
-   skill starts the server and registers it for you.
+   To install from your shell instead, without starting Claude Code, run:
+
+   ```bash
+   claude plugin marketplace add code-kontor/hierograph
+   claude plugin install hierograph@code-kontor
+   ```
+
+2. In Claude Code, in the project you want to analyze, run
+   `/hierograph:hierograph-bootstrap` at the prompt. The skill starts the server and
+   registers it for you.
 
 3. Start a new session, or reconnect with `/mcp`. The tools aren't available in the
    session that registered the server.
