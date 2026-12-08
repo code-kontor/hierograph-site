@@ -9,7 +9,6 @@ export default defineConfig({
 		'/getting-started/connect-your-agent/': '/getting-started/setup/',
 		'/getting-started/installation/': '/getting-started/manual-setup/',
 	},
-	// TODO: set to the production URL once the domain is decided.
 	site: 'https://hierograph.io',
 	integrations: [
 		starlight({
