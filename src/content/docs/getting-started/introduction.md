@@ -34,6 +34,13 @@ Both read the same graph, so they always agree. When a picture says more than an
 answer in the terminal, your agent hands you a link into the UI, with the right
 dependency already selected.
 
+:::note[Runs on your machine]
+The Hierograph server runs locally, on your own machine, next to your build. It reads
+the compiled class files there and listens on `localhost` only. There's no account and
+no cloud service, and Hierograph sends your code nowhere. Your agent's model sees only
+the answers your agent asks for.
+:::
+
 ## Who it's for
 
 Hierograph is for engineers who work on large, long-lived JVM systems with Maven or
