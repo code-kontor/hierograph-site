@@ -3,16 +3,16 @@ title: View documents
 description: The JSON format of Hierograph views and restructuring views, and the member selectors.
 ---
 
-A view is a JSON document. Keep the ones you want to use as
-`.hierograph-views/<name>.json` in your repository. See [Views](/concepts/views/) for
-what a view does.
-
 :::tip[Just ask your agent]{icon="rocket"}
 You rarely need to write a view by hand. Describe it, and your agent writes the JSON,
 for example:
 
 <code class="hg-prompt">Group the modules by their Maven aggregator and leave out the test modules. Save it as a project view.</code>
 :::
+
+A view is a JSON document. Keep the ones you want to use as
+`.hierograph-views/<name>.json` in your repository. See [Views](/concepts/views/) for
+what a view does.
 
 ## The document
 

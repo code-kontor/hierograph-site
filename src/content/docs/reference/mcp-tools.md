@@ -3,15 +3,15 @@ title: MCP tools
 description: The tools the Hierograph MCP server offers, grouped by what they answer.
 ---
 
-The Hierograph server offers its tools at `http://localhost:8765/mcp`. Your agent
-picks them on its own. This page helps you understand what it can ask.
-
 :::tip[Just ask your agent]{icon="rocket"}
 You never call these tools yourself. Ask your question in plain words, and your agent
 picks the tools, for example:
 
 <code class="hg-prompt">Why does the graph service depend on the hierarchical graph model?</code>
 :::
+
+The Hierograph server offers its tools at `http://localhost:8765/mcp`. This page helps
+you understand what your agent can ask.
 
 ## Orientation and navigation
 

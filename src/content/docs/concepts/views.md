@@ -3,16 +3,16 @@ title: Views
 description: Look at your system through your own grouping, such as layers, bounded contexts, teams or a target architecture.
 ---
 
-A **view** looks at the system through a grouping of your own: by layer, bounded
-context, team or target architecture. Every tool that reads the graph takes an
-optional `view` parameter, so *is it layered?* becomes a question about *your*
-layers.
-
 :::tip[Just ask your agent]{icon="rocket"}
 Describe the grouping you want, and your agent writes the view, for example:
 
 <code class="hg-prompt">Group the modules by their Maven aggregator and leave out the test modules. Save it as a project view.</code>
 :::
+
+A **view** looks at the system through a grouping of your own: by layer, bounded
+context, team or target architecture. Every tool that reads the graph takes an
+optional `view` parameter, so *is it layered?* becomes a question about *your*
+layers.
 
 ## What a view does
 

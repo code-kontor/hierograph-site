@@ -187,3 +187,62 @@ p:has(> .hg-prompt) + *,
 	color: var(--sl-color-accent);
 	text-decoration: underline;
 }
+
+/* "Get started" on the landing page: a solid, rounded button in the navy of the logo's
+   tile, its text in the logo's cream, bold, with a soft shadow. */
+.hero .sl-link-button.primary {
+	padding: 1rem 2.25rem;
+	border: 0;
+	border-radius: 0.875rem;
+	background: #14213d;
+	color: #f7f2e6;
+	font-size: var(--sl-text-lg);
+	font-weight: 700;
+	box-shadow: 0 8px 18px -6px rgb(10 20 45 / 0.5);
+	transition:
+		background-color 150ms ease,
+		box-shadow 150ms ease;
+}
+.hero .sl-link-button.primary:hover {
+	background: #22376b;
+	color: #f7f2e6;
+	box-shadow: 0 10px 22px -6px rgb(10 20 45 / 0.6);
+}
+/* In dark mode, the lighter navy of the dark logo tile, so the button stands out from
+   the page. */
+:root[data-theme='dark'] .hero .sl-link-button.primary {
+	background: #22376b;
+	box-shadow: 0 8px 20px -6px rgb(0 0 0 / 0.7);
+}
+:root[data-theme='dark'] .hero .sl-link-button.primary:hover {
+	background: #2b4485;
+}
+
+/* The current page in the sidebar: the same colors as "Get started", the navy of the
+   logo's tile with its cream. */
+.sidebar-content a[aria-current='page'],
+.sidebar-content a[aria-current='page']:hover,
+.sidebar-content a[aria-current='page']:focus {
+	background-color: #14213d;
+	color: #f7f2e6;
+}
+:root[data-theme='dark'] .sidebar-content a[aria-current='page'],
+:root[data-theme='dark'] .sidebar-content a[aria-current='page']:hover,
+:root[data-theme='dark'] .sidebar-content a[aria-current='page']:focus {
+	background-color: #22376b;
+}
+
+/* Links in the text: the navy of the logo's tile, the accent blue on hover. Navy doesn't
+   read on the dark theme, so there they take a light tint of it. */
+.sl-markdown-content a:not(.sl-link-button):not(:where(.not-content *)) {
+	color: #14213d;
+}
+.sl-markdown-content a:not(.sl-link-button):hover:not(:where(.not-content *)) {
+	color: var(--sl-color-accent);
+}
+:root[data-theme='dark'] .sl-markdown-content a:not(.sl-link-button):not(:where(.not-content *)) {
+	color: #a9bdec;
+}
+:root[data-theme='dark'] .sl-markdown-content a:not(.sl-link-button):hover:not(:where(.not-content *)) {
+	color: var(--sl-color-white);
+}

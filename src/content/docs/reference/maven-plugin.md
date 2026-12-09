@@ -3,18 +3,18 @@ title: Maven plugin
 description: The goals and properties of the Hierograph Maven plugin, which writes the build manifest.
 ---
 
-The Hierograph Maven plugin, `io.hierograph:hierograph-maven-plugin`, records what
-only the build knows: the modules, their output directories and their resolved
-classpaths. The server reads the result, `.hierograph/manifest.json`.
-
 :::tip[Just ask your agent]{icon="rocket"}
-Run the plugin, or let your agent do it: with the
+To get started, you don't have to run the plugin yourself: with the
 [Hierograph skills](/reference/skills/#install-the-skills) installed, the
-`hierograph-bootstrap` skill writes the manifest as part of setting the project up, for
+`hierograph-bootstrap` skill writes the build manifest when it sets the project up, for
 example:
 
 <code class="hg-prompt">Set up Hierograph for this project.</code>
 :::
+
+The Hierograph Maven plugin, `io.hierograph:hierograph-maven-plugin`, records what
+only the build knows: the modules, their output directories and their resolved
+classpaths. The server reads the result, `.hierograph/manifest.json`.
 
 You don't need the plugin when you run the server in Docker for a Maven project: the
 container generates the manifest itself.

@@ -3,9 +3,6 @@ title: Set up manually
 description: Run the Hierograph MCP server for a Maven or Gradle project, in Docker or as a local Java process.
 ---
 
-This page shows you how to start a Hierograph server for one project yourself. You can run
-the server in a Docker container, which is the default, or as a local Java process.
-
 :::tip[Just ask your agent]{icon="rocket"}
 If you installed the Hierograph skills in
 [Set up with your agent](/getting-started/setup/), the `hierograph-bootstrap`
@@ -14,6 +11,9 @@ project, starts the server and registers it with your agent. For example:
 
 <code class="hg-prompt">Set up Hierograph for this project.</code>
 :::
+
+This page shows you how to start a Hierograph server for one project yourself. You can run
+the server in a Docker container, which is the default, or as a local Java process.
 
 ## Before you begin
 

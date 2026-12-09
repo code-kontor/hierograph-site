@@ -3,18 +3,18 @@ title: Gradle plugin
 description: The Hierograph Gradle settings plugin and its hierographManifest task.
 ---
 
-The Hierograph Gradle plugin, `io.hierograph`, is a settings plugin. It writes the
-build manifest, `.hierograph/manifest.json`, with the `hierographManifest` task. It
-needs Gradle 8.11 or later.
-
 :::tip[Just ask your agent]{icon="rocket"}
-Run the task, or let your agent do it: with the
+To get started, you don't have to run the plugin's task yourself: with the
 [Hierograph skills](/reference/skills/#install-the-skills) installed, the
-`hierograph-bootstrap` skill writes the manifest as part of setting the project up, for
+`hierograph-bootstrap` skill writes the build manifest when it sets the project up, for
 example:
 
 <code class="hg-prompt">Set up Hierograph for this project.</code>
 :::
+
+The Hierograph Gradle plugin, `io.hierograph`, is a settings plugin. It writes the
+build manifest, `.hierograph/manifest.json`, with the `hierographManifest` task. It
+needs Gradle 8.11 or later.
 
 The task compiles nothing, runs no other build task, and writes only the manifest.
 It isn't wired into your normal build, so your builds don't pay for it.

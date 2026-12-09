@@ -3,15 +3,16 @@ title: Restructuring views
 description: Move packages and types into other or new modules virtually, and see the resulting dependencies and cycles before touching code.
 ---
 
-A **restructuring view** goes further than grouping. It moves packages and types into
-other or new modules, virtually. Hierograph projects the result: the new modules'
-dependencies and every cycle the move would create, before any code changes.
-
 :::tip[Just ask your agent]{icon="rocket"}
-Describe the move, and your agent defines the view and reports its effect, for example:
+Describe the move, and your agent defines the restructuring view and reports its
+effect, for example:
 
 <code class="hg-prompt">Move the detail package out of the store module into its own module. Any new cycles?</code>
 :::
+
+A **restructuring view** goes further than grouping. It moves packages and types into
+other or new modules, virtually. Hierograph projects the result: the new modules'
+dependencies and every cycle the move would create, before any code changes.
 
 Restructuring views are meant for refactoring sessions: when you plan to extract a
 module, split one up, or untangle a system whose modules or packages depend on each
