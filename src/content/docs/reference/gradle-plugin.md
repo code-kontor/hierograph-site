@@ -21,8 +21,7 @@ It isn't wired into your normal build, so your builds don't pay for it.
 
 ## Use it without changing the project
 
-Save this init script, for example as `.hierograph/hierograph.init.gradle`. Replace
-`VERSION`:
+Save this init script, for example as `.hierograph/hierograph.init.gradle`:
 
 ```groovy
 initscript {

@@ -51,7 +51,6 @@ Replace the following:
 - `HOME_DIR`: your home directory, so the container can use your local Maven
   repository.
 - `PROJECT_NAME`: a name for the volume that keeps the server's state across restarts.
-- `VERSION`: the latest Hierograph release.
 
 If your build needs Maven profiles to include all modules, add
 `-e HIEROGRAPH_MAVEN_ARGS=-PPROFILES`.
@@ -66,7 +65,7 @@ your machine.
 
 For a Gradle build, your machine writes the manifest, and the container reads it.
 
-1. Create `.hierograph/hierograph.init.gradle` in your build root. Replace `VERSION`:
+1. Create `.hierograph/hierograph.init.gradle` in your build root:
 
    ```groovy
    initscript {

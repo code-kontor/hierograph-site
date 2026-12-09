@@ -1,10 +1,13 @@
-# Builds the site and publishes it on GitHub Pages, on every push to main.
+# Builds the site and publishes it on GitHub Pages, on every push to main, and every night,
+# so the release in the header (src/release.mjs) follows Hierograph's latest release.
 # Needs Settings → Pages → Source: "GitHub Actions" in the repository.
 name: Deploy to GitHub Pages
 
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: '0 3 * * *'
   workflow_dispatch:
 
 permissions:
@@ -25,6 +28,13 @@ jobs:
         uses: actions/checkout@v7
       - name: Build the site and upload it
         uses: withastro/action@v6
+        with:
+          # No Astro cache: it would keep the pages rendered with an older release, so
+          # the release in the docs' code (src/release-in-code.mjs) would go stale.
+          cache: false
+        env:
+          # Read by src/release.mjs, to ask GitHub for the latest release.
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
   deploy:
     needs: build

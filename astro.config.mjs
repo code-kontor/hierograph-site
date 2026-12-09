@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
+import releaseInCode from './src/release-in-code.mjs';
 
 // https://astro.build/config
 export default defineConfig({
@@ -22,6 +23,10 @@ export default defineConfig({
 			},
 			favicon: '/favicon.svg',
 			customCss: ['./src/styles/custom.css'],
+			// `VERSION` in the docs' code blocks becomes the last release (src/release-in-code.mjs).
+			expressiveCode: { plugins: [releaseInCode()] },
+			// The last release, left of the GitHub icon (src/components/SocialIcons.astro).
+			components: { SocialIcons: './src/components/SocialIcons.astro' },
 			head: [
 				{
 					// The lightbox: images in the docs and screencasts open in it when clicked.
