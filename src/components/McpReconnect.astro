@@ -1,0 +1,131 @@
+---
+/**
+ * Reconnecting the Hierograph server in Claude Code, as a terminal session: `/mcp`, the
+ * server list, the server's details with Reconnect, and the confirmation. The texts are
+ * Claude Code's own (2.1.x); the list shows only the Hierograph entry.
+ */
+---
+
+<div class="hg-mcp" role="img" aria-label="In Claude Code, /mcp lists the MCP servers with hierograph connected. Enter opens its details: status connected, URL http://localhost:8765/mcp, 21 tools, and the options View tools, Authenticate, Reconnect, Disable in this project and Back. Choosing Reconnect shows Reconnecting hierograph…, then Reconnected to hierograph.">
+	<p class="hg-mcp-in"><span class="hg-mcp-sign">&gt;</span>/mcp</p>
+
+	<div class="hg-mcp-screen">
+		<p class="hg-mcp-title">MCP servers</p>
+		<p><span class="hg-mcp-cur">❯</span><span class="hg-mcp-ok">✔</span> hierograph <span class="hg-mcp-dim">· 21 tools</span></p>
+		<p class="hg-mcp-dim">↑/↓ to navigate · Enter to view · Esc to close</p>
+	</div>
+
+	<p class="hg-mcp-key"><kbd>Enter</kbd></p>
+
+	<div class="hg-mcp-screen">
+		<p class="hg-mcp-title">hierograph <span class="hg-mcp-dim">MCP server</span></p>
+		<p><span class="hg-mcp-label">Status:</span> <span class="hg-mcp-ok">✔</span> connected</p>
+		<p><span class="hg-mcp-label">URL:</span> http://localhost:8765/mcp</p>
+		<p><span class="hg-mcp-label">Capabilities:</span> 21 tools</p>
+		<ul>
+			<li>View tools</li>
+			<li>Authenticate</li>
+			<li class="hg-mcp-chosen">Reconnect</li>
+			<li>Disable in this project</li>
+			<li>Back</li>
+		</ul>
+	</div>
+
+	<p class="hg-mcp-key"><kbd>↓</kbd> <kbd>↓</kbd> <kbd>Enter</kbd></p>
+
+	<p class="hg-mcp-dim hg-mcp-pad">· Reconnecting hierograph…</p>
+
+	<p class="hg-mcp-in"><span class="hg-mcp-sign">&gt;</span>/mcp</p>
+	<p class="hg-mcp-pad"><span class="hg-mcp-dim">⎿</span> Reconnected to hierograph.</p>
+</div>
+
+<style>
+	.hg-mcp {
+		padding: 0.9rem 1.1rem;
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.5rem;
+		background: var(--sl-color-gray-7, var(--sl-color-gray-6));
+		color: var(--sl-color-gray-2);
+		font-family: var(--__sl-font-mono);
+		font-size: var(--sl-text-sm);
+		line-height: 1.6;
+	}
+	.hg-mcp p,
+	.hg-mcp ul {
+		margin: 0;
+	}
+	.hg-mcp > * + * {
+		margin-top: 0.6rem;
+	}
+	.hg-mcp-in {
+		color: var(--sl-color-white);
+		font-weight: 600;
+	}
+	.hg-mcp-sign {
+		display: inline-block;
+		width: 1.4rem;
+		color: var(--sl-color-accent);
+	}
+	.hg-mcp-pad {
+		padding-left: 1.4rem;
+	}
+	/* A screen of the dialog: set off by a line on the left, like Claude Code's panel. */
+	.hg-mcp-screen {
+		margin-left: 1.4rem;
+		padding: 0.1rem 0 0.1rem 0.9rem;
+		border-left: 2px solid var(--sl-color-gray-5);
+	}
+	.hg-mcp-title {
+		color: var(--sl-color-white);
+		font-weight: 600;
+	}
+	.hg-mcp-cur {
+		display: inline-block;
+		width: 1.2rem;
+		color: var(--sl-color-accent);
+	}
+	.hg-mcp-ok {
+		color: #2f9e57;
+	}
+	.hg-mcp-dim {
+		color: var(--sl-color-gray-3);
+	}
+	.hg-mcp-label {
+		color: var(--sl-color-gray-3);
+	}
+	.hg-mcp-screen ul {
+		margin-top: 0.4rem;
+		padding: 0;
+		list-style: none;
+	}
+	.hg-mcp-screen li {
+		margin: 0;
+		padding-left: 1.2rem;
+	}
+	.hg-mcp-screen li.hg-mcp-chosen {
+		position: relative;
+		color: var(--sl-color-white);
+		font-weight: 600;
+	}
+	.hg-mcp-screen li.hg-mcp-chosen::before {
+		content: '❯';
+		position: absolute;
+		left: 0;
+		color: var(--sl-color-accent);
+	}
+	/* The keys pressed between the screens. */
+	.hg-mcp-key {
+		padding-left: 1.4rem;
+		color: var(--sl-color-gray-3);
+	}
+	.hg-mcp kbd {
+		padding: 0 0.35rem;
+		border: 1px solid var(--sl-color-gray-5);
+		border-bottom-width: 2px;
+		border-radius: 0.25rem;
+		background: var(--sl-color-bg);
+		color: var(--sl-color-gray-2);
+		font-family: inherit;
+		font-size: 0.85em;
+	}
+</style>

@@ -3,6 +3,8 @@ title: Set up with your agent
 description: Install the Hierograph skills, and let your agent start the server and register it, in Claude Code, Cursor, Claude Desktop or another MCP client.
 ---
 
+import McpReconnect from '../../../components/McpReconnect.astro';
+
 Hierograph speaks MCP over HTTP at `http://localhost:8765/mcp`. Install the skills
 that turn tool answers into results, and register the server with your agent.
 
@@ -27,12 +29,25 @@ you. Without skills, or to run the server yourself, see
    claude plugin install hierograph@code-kontor
    ```
 
-2. In Claude Code, in the project you want to analyze, run
-   `/hierograph:hierograph-bootstrap` at the prompt. The skill starts the server and
-   registers it for you.
+2. In Claude Code, in the project you want to analyze, run this at the prompt:
 
-3. Start a new session, or reconnect with `/mcp`. The tools aren't available in the
-   session that registered the server.
+   ```text
+   /hierograph:hierograph-bootstrap
+   ```
+
+   The skill starts the server and registers it for you.
+
+3. Connect the session to the server. The tools aren't available in the session that
+   registered the server: start a new session, or reconnect in the running one. Run
+   this at the prompt:
+
+   ```text
+   /mcp
+   ```
+
+   Select **hierograph**, press <kbd>Enter</kbd>, and choose **Reconnect**:
+
+   <McpReconnect />
 
 ## Other agents
 
