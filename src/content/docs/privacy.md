@@ -43,25 +43,28 @@ strictly necessary to provide the functions you use, so no consent is needed und
 
 ## Hosting and server log files
 
-This website is hosted on GitHub Pages, a service of GitHub, Inc., 88 Colin P. Kelly Jr.
-Street, San Francisco, CA 94107, USA.
+This website is hosted by Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen,
+Germany. Hetzner processes the data on our behalf, under a data processing agreement
+(Art. 28 GDPR), on servers in Germany.
 
-When you visit a page, your browser sends data to GitHub's servers, which GitHub
-processes to deliver the page and to keep the service secure. This includes:
+When you visit a page, your browser sends data to the server, which stores it in log
+files to deliver the page and to keep the service secure:
 
 - your IP address
 - the date and time of the request
 - the page or file requested
+- the amount of data transferred and the HTTP status code
 - the referrer URL
 - your browser and operating system (user agent)
 
 The legal basis is Art. 6 (1) (f) GDPR: our legitimate interest in delivering the website
-reliably and securely.
+reliably and securely. We delete the log files once they are no longer needed for these
+purposes.
 
-GitHub is based in the USA. GitHub, Inc. is certified under the EU-U.S. Data Privacy
-Framework, for which the European Commission has adopted an adequacy decision
-(Art. 45 GDPR). For details, see the
-[GitHub General Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
+## Passing on data
+
+We do not pass your data on to third parties, apart from the hosting provider named
+above, and we do not transfer it to countries outside the EU or the EEA.
 
 ## Links to other websites
 

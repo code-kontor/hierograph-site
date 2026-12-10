@@ -1,7 +1,12 @@
-# Builds the site and publishes it on GitHub Pages, on every push to main, and every night,
+# Builds the site and uploads it to the web host, on every push to main, and every night,
 # so the release in the header (src/release.mjs) follows Hierograph's latest release.
-# Needs Settings → Pages → Source: "GitHub Actions" in the repository.
-name: Deploy to GitHub Pages
+# The host (SFTP) and its login come from the repository's Actions secrets:
+#   DEPLOY_HOST, DEPLOY_PORT, DEPLOY_USER, DEPLOY_PASSWORD,
+#   DEPLOY_PATH (the document root, relative to the user's home),
+#   DEPLOY_KNOWN_HOSTS (the host's key, from ssh-keyscan).
+# Use an FTP user that can only reach the site's folder: the host allows SSH keys
+# only for the main user, who can write the whole webspace.
+name: Deploy
 
 on:
   push:
@@ -12,37 +17,51 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 # One deployment at a time; a newer push doesn't cancel one that is running.
 concurrency:
-  group: pages
+  group: deploy
   cancel-in-progress: false
 
 jobs:
-  build:
+  deploy:
     runs-on: ubuntu-latest
     steps:
       - name: Check out the repository
         uses: actions/checkout@v7
-      - name: Build the site and upload it
-        uses: withastro/action@v6
+
+      - name: Set up Node
+        uses: actions/setup-node@v6
         with:
-          # No Astro cache: it would keep the pages rendered with an older release, so
-          # the release in the docs' code (src/release-in-code.mjs) would go stale.
-          cache: false
+          node-version: lts/*
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build the site
+        run: npm run build
         env:
           # Read by src/release.mjs, to ask GitHub for the latest release.
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v5
+      - name: Install lftp
+        run: sudo apt-get update && sudo apt-get install --yes lftp
+
+      - name: Trust the host's key
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "${{ secrets.DEPLOY_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
+
+      - name: Upload the site
+        # The host speaks SFTP only (no shell, so no rsync): lftp mirrors over SFTP.
+        # lftp reads the password from LFTP_PASSWORD (--env-password), so it never
+        # appears on a command line. --delete removes files no longer part of the site.
+        env:
+          LFTP_PASSWORD: ${{ secrets.DEPLOY_PASSWORD }}
+        run: >
+          lftp -c "
+          set sftp:connect-program 'ssh -a -x -p ${{ secrets.DEPLOY_PORT }} -o StrictHostKeyChecking=yes -o PubkeyAuthentication=no';
+          open --env-password -u '${{ secrets.DEPLOY_USER }}' 'sftp://${{ secrets.DEPLOY_HOST }}';
+          mirror --reverse --delete --verbose --exclude-glob .DS_Store dist '${{ secrets.DEPLOY_PATH }}'
+          "
