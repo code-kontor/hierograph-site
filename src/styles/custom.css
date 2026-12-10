@@ -113,6 +113,18 @@ html:has(.hg-lightbox[open]) {
 	background: var(--sl-color-bg);
 	color: var(--sl-color-text);
 	white-space: normal;
+	/* Room for the prompt sign; wrapped lines line up under the text. */
+	padding-left: 2rem;
+	text-indent: -1.25rem;
+}
+/* Claude Code's prompt sign. Generated, so copying the prompt leaves it out. */
+.hg-prompt::before {
+	content: '❯';
+	display: inline-block;
+	width: 1.25rem;
+	text-indent: 0;
+	color: var(--sl-color-accent);
+	font-weight: 700;
 }
 /* Text after a prompt box keeps some distance from it. */
 p:has(> .hg-prompt) + *,
