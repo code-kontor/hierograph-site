@@ -5,10 +5,11 @@ import releaseInCode from './src/release-in-code.mjs';
 
 // https://astro.build/config
 export default defineConfig({
-	// The getting-started pages' old URLs.
+	// Old URLs of renamed pages.
 	redirects: {
 		'/getting-started/connect-your-agent/': '/getting-started/setup/',
 		'/getting-started/installation/': '/getting-started/manual-setup/',
+		'/concepts/views/': '/concepts/grouping-views/',
 	},
 	site: 'https://hierograph.io',
 	integrations: [
@@ -57,7 +58,7 @@ export default defineConfig({
 					items: [
 						{ label: 'How it works', slug: 'concepts/how-it-works' },
 						{ label: 'The hierarchical model', slug: 'concepts/hierarchical-model' },
-						{ label: 'Views', slug: 'concepts/views' },
+						{ label: 'Grouping views', slug: 'concepts/grouping-views' },
 						{ label: 'Restructuring views', slug: 'concepts/restructuring-views' },
 						{ label: 'Keeping the graph current', slug: 'concepts/keeping-current' },
 					],

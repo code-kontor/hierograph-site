@@ -17,7 +17,7 @@ dependencies and every cycle the move would create, before any code changes.
 Restructuring views are meant for refactoring sessions: when you plan to extract a
 module, split one up, or untangle a system whose modules or packages depend on each
 other in cycles. Each move is a cheap experiment instead of a branch you throw away.
-For a stable look at your architecture, use a plain [view](/concepts/views/).
+For a stable look at your architecture, use a plain [view](/concepts/grouping-views/).
 
 ## An example: extract a package
 
@@ -27,7 +27,7 @@ In the web UI, the result looks like this:
 
 ![Two hierarchy trees. Left, the view multi-modules-no-test: the module io.hierograph.graphstore.jvm.store holds the package detail. Right, the restructuring view extract-detail: detail is gone from the store module and sits in the new module io.hierograph.graphstore.jvm.detail, in the same group.](../../../assets/restructuring-views/restructuring-comparison.png)
 
-This view does it. It builds on [`multi-modules-no-test`](/concepts/views/#an-example):
+This view does it. It builds on [`multi-modules-no-test`](/concepts/grouping-views/#an-example):
 it keeps its groups and leaves out the tests. It declares a virtual module, moves the
 package there, and adds the new module to the group `hierograph-graphstore`:
 

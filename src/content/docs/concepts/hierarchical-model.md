@@ -13,7 +13,7 @@ Every node in the model has a **kind** and sits below exactly one parent:
 
 | Level | Kinds |
 |-------|-------|
-| Group | `view.group`: a named group from a [view](/concepts/views/); groups can nest |
+| Group | `view.group`: a named group from a [view](/concepts/grouping-views/); groups can nest |
 | Module | `java.module`: one build module, or one scanned jar |
 | Package | `java.package`: contains sub-packages and types |
 | Type | `java.class`, `java.interface`, `java.enum`, `java.record`, `java.annotation` |

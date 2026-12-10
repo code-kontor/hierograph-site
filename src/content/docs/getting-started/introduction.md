@@ -13,7 +13,7 @@ agent:
 - **Cycles and layers.** Where the parts depend on each other in circles, and how they
   stack.
 - **Your own grouping.** Look at the system by layer, bounded context or team, with a
-  [view](/concepts/views/).
+  [view](/concepts/grouping-views/).
 - **Restructuring before you touch the code.** Move packages virtually and see what
   would change, with a [restructuring view](/concepts/restructuring-views/).
 - **Always current.** The model follows your build as you work.

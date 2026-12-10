@@ -1,5 +1,5 @@
 ---
-title: Views
+title: Grouping views
 description: Look at your system through your own grouping, such as layers, bounded contexts, teams or a target architecture.
 ---
 

@@ -134,7 +134,7 @@ To apply the plugin in your settings script instead of using an init script, see
 
 4. Add `.hierograph/` to your `.gitignore`. It holds the manifest, the snapshot, logs
    and the server jar. Don't ignore `.hierograph-views/`: that's where your
-   [project views](/concepts/views/) live.
+   [project views](/concepts/grouping-views/) live.
 
 ## Check that the server is ready
 

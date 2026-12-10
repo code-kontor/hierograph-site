@@ -72,7 +72,7 @@ you understand what your agent can ask.
 ## Conventions
 
 - **Views.** Every tool that reads the graph takes an optional `view` parameter and
-  then answers in that [view](/concepts/views/).
+  then answers in that [view](/concepts/grouping-views/).
 - **Paging.** Large results are paged with a `next_cursor`. Every page stays within a
   fixed response budget, so a large codebase doesn't flood your agent's context.
 - **Names.** Parameters are camelCase, such as `nodeId` and `kindFilter`. Response

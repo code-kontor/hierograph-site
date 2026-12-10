@@ -11,7 +11,7 @@ for example:
 :::
 
 A view is a JSON document. Keep the ones you want to use as
-`.hierograph-views/<name>.json` in your repository. See [Views](/concepts/views/) for
+`.hierograph-views/<name>.json` in your repository. See [Grouping views](/concepts/grouping-views/) for
 what a view does.
 
 ## The document
