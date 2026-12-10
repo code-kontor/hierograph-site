@@ -258,3 +258,12 @@ p:has(> .hg-prompt) + *,
 :root[data-theme='dark'] .sl-markdown-content a:not(.sl-link-button):hover:not(:where(.not-content *)) {
 	color: var(--sl-color-white);
 }
+
+/* The GitHub icon in the header (and the mobile menu): the logo's navy. In dark mode,
+   navy would vanish on the background, so it keeps Starlight's colour there. */
+:root[data-theme='light'] .social-icons a[rel='me'] {
+	color: #14213d;
+}
+:root[data-theme='light'] .social-icons a[rel='me']:hover {
+	color: var(--sl-color-accent);
+}
