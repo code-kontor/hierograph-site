@@ -26,7 +26,11 @@ export default defineConfig({
 			// `VERSION` in the docs' code blocks becomes the last release (src/release-in-code.mjs).
 			expressiveCode: { plugins: [releaseInCode()] },
 			// The last release, left of the GitHub icon (src/components/SocialIcons.astro).
-			components: { SocialIcons: './src/components/SocialIcons.astro' },
+			components: {
+				SocialIcons: './src/components/SocialIcons.astro',
+				// The links to the legal notice and the privacy policy, on every page.
+				Footer: './src/components/Footer.astro',
+			},
 			head: [
 				{
 					// The lightbox: images in the docs and screencasts open in it when clicked.
