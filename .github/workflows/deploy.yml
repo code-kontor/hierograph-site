@@ -1,11 +1,11 @@
 # Builds the site and uploads it to the web host, on every push to main, and every night,
 # so the release in the header (src/release.mjs) follows Hierograph's latest release.
 # The host (SFTP) and its login come from the repository's Actions secrets:
-#   DEPLOY_HOST, DEPLOY_PORT, DEPLOY_USER, DEPLOY_PASSWORD,
-#   DEPLOY_PATH (the document root, relative to the user's home),
+#   DEPLOY_HOST, DEPLOY_USER,
+#   DEPLOY_SSH_KEY (a private key without passphrase, used for nothing else),
 #   DEPLOY_KNOWN_HOSTS (the host's key, from ssh-keyscan).
-# Use an FTP user that can only reach the site's folder: the host allows SSH keys
-# only for the main user, who can write the whole webspace.
+# The host allows SSH keys only for the main user, who can write the whole webspace,
+# so the document root is fixed here (SITE_DIR), not taken from a secret.
 name: Deploy
 
 on:
@@ -17,6 +17,11 @@ on:
 
 permissions:
   contents: read
+
+env:
+  # The site's document root, relative to the host user's home. --delete below mirrors
+  # into exactly this folder; the other sites live beside it in public_html.
+  SITE_DIR: public_html/hierograph.io
 
 # One deployment at a time; a newer push doesn't cancel one that is running.
 concurrency:
@@ -48,20 +53,24 @@ jobs:
       - name: Install lftp
         run: sudo apt-get update && sudo apt-get install --yes lftp
 
-      - name: Trust the host's key
+      - name: Set up the SSH key and the host's key
         run: |
           install -m 700 -d ~/.ssh
           printf '%s\n' "${{ secrets.DEPLOY_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
+          printf '%s\n' "${{ secrets.DEPLOY_SSH_KEY }}" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
 
       - name: Upload the site
         # The host speaks SFTP only (no shell, so no rsync): lftp mirrors over SFTP.
-        # lftp reads the password from LFTP_PASSWORD (--env-password), so it never
-        # appears on a command line. --delete removes files no longer part of the site.
-        env:
-          LFTP_PASSWORD: ${{ secrets.DEPLOY_PASSWORD }}
+        # The empty password after the user name stops lftp from asking for one;
+        # ssh logs in with the key. --delete removes files no longer part of the site.
         run: >
           lftp -c "
-          set sftp:connect-program 'ssh -a -x -p ${{ secrets.DEPLOY_PORT }} -o StrictHostKeyChecking=yes -o PubkeyAuthentication=no';
-          open --env-password -u '${{ secrets.DEPLOY_USER }}' 'sftp://${{ secrets.DEPLOY_HOST }}';
-          mirror --reverse --delete --verbose --exclude-glob .DS_Store dist '${{ secrets.DEPLOY_PATH }}'
+          set sftp:connect-program 'ssh -a -x -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes';
+          open -u '${{ secrets.DEPLOY_USER }},' 'sftp://${{ secrets.DEPLOY_HOST }}';
+          mirror --reverse --delete --verbose --exclude-glob .DS_Store dist \"$SITE_DIR\"
           "
+
+      - name: Remove the SSH key
+        if: always()
+        run: rm -f ~/.ssh/deploy_key
